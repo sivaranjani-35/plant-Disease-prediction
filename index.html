@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Plant Disease Detection</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background-image:url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6");
+
+background-size:cover;
+background-position:center;
+
+color:white;
+
+}
+
+.overlay{
+
+position:absolute;
+height:100%;
+width:100%;
+background:rgba(0,0,0,0.6);
+
+}
+
+.container{
+
+position:relative;
+
+width:470px;
+
+padding:40px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,0.12);
+
+backdrop-filter:blur(15px);
+
+text-align:center;
+
+box-shadow:0 20px 60px rgba(0,0,0,0.6);
+
+transition:0.3s;
+
+}
+
+.container:hover{
+
+transform:translateY(-6px);
+
+box-shadow:0 30px 80px rgba(0,0,0,0.8);
+
+}
+
+h1{
+
+font-size:30px;
+margin-bottom:10px;
+
+}
+
+.subtitle{
+
+font-size:14px;
+opacity:0.9;
+margin-bottom:25px;
+
+}
+
+input[type=file]{
+
+padding:10px;
+background:white;
+color:black;
+border-radius:8px;
+width:100%;
+
+}
+
+button{
+
+margin-top:20px;
+padding:12px 35px;
+
+border:none;
+border-radius:10px;
+
+font-size:18px;
+
+background:linear-gradient(90deg,#00ffcc,#00ff88);
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.1);
+
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+
+}
+
+#preview{
+
+margin-top:20px;
+
+width:220px;
+
+border-radius:15px;
+
+display:none;
+
+box-shadow:0 15px 40px rgba(0,0,0,0.5);
+
+}
+
+.result{
+
+margin-top:25px;
+
+padding:18px;
+
+border-radius:12px;
+
+background:rgba(0,0,0,0.65);
+
+font-size:18px;
+
+}
+
+.severe{
+color:#ff4d4d;
+font-weight:bold;
+}
+
+.moderate{
+color:#ffc107;
+font-weight:bold;
+}
+
+.mild{
+color:#00ff9c;
+font-weight:bold;
+}
+
+footer{
+
+margin-top:20px;
+font-size:13px;
+opacity:0.8;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<h1>🌿 Plant Disease Detection</h1>
+
+<p class="subtitle">Upload a plant leaf image to detect disease</p>
+
+<form method="POST" enctype="multipart/form-data">
+
+<input type="file" name="file" id="fileInput" required>
+
+<br>
+
+<img id="preview">
+
+<br>
+
+<button type="submit">Detect Disease</button>
+
+</form>
+
+{% if result %}
+
+<div class="result">
+
+<p><b>Disease:</b> {{result.disease}}</p>
+
+<p><b>Confidence:</b> {{result.confidence}}</p>
+
+<p>
+<b>Severity:</b>
+
+<span class="{% if result.severity=='Severe' %}severe{% elif result.severity=='Moderate' %}moderate{% else %}mild{% endif %}">
+{{result.severity}}
+</span>
+
+</p>
+
+</div>
+
+{% endif %}
+
+<footer>
+
+Plant Health Monitoring System
+
+</footer>
+
+</div>
+
+<script>
+
+document.getElementById("fileInput").onchange=function(e){
+
+let reader=new FileReader();
+
+reader.onload=function(){
+
+let preview=document.getElementById("preview");
+
+preview.src=reader.result;
+
+preview.style.display="block";
+
+}
+
+reader.readAsDataURL(e.target.files[0]);
+
+}
+
+</script>
+
+</body>
+</html>
